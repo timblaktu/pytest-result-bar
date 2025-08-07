@@ -1,0 +1,1 @@
+"""Tests for the pytest-result-bar plugin."""

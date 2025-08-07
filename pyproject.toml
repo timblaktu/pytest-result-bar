@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytest-result-bar"
+dynamic = ["version"]
+description = "A pytest plugin that shows per-file progress bars with xdist support and narrow terminal handling"
+readme = "README.md"
+license = "MIT"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"},
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+keywords = ["pytest", "progress", "testing", "xdist", "parallel", "terminal", "narrow"]
+dependencies = [
+    "pytest>=6.0.0",
+]
+requires-python = ">=3.8"
+
+[project.optional-dependencies]
+dev = [
+    "pytest-xdist",
+    "pytest-cov",
+    "pytest-mock",
+    "black",
+    "ruff",
+    "mypy",
+    "hatch",
+]
+test = [
+    "pytest-xdist",
+    "pytest-cov",
+    "pytest-mock",
+]
+
+[project.urls]
+Homepage = "https://github.com/timblaktu/pytest-result-bar"
+Repository = "https://github.com/timblaktu/pytest-result-bar"
+Documentation = "https://github.com/timblaktu/pytest-result-bar#readme"
+"Bug Tracker" = "https://github.com/timblaktu/pytest-result-bar/issues"
+
+[project.entry-points.pytest11]
+result_bar = "pytest_result_bar.plugin"
+
+[tool.hatch.version]
+path = "src/pytest_result_bar/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pytest_result_bar"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.mypy]
+python_version = "3.8"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
